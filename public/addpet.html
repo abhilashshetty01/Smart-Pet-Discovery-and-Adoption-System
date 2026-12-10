@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Add New Pet</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom Stylesheet -->
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-heart-pulse-fill"></i> PawsAdopt
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center gap-2">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html"><i class="bi bi-house-door"></i> Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="pets.html"><i class="bi bi-search"></i> Browse Pets</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="register.html"><i class="bi bi-person-plus"></i> Register Adopter</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="adopt.html"><i class="bi bi-journal-check"></i> Adopt Pet</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="history.html"><i class="bi bi-clock-history"></i> History</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="adopters.html"><i class="bi bi-people"></i> Adopters</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active btn btn-sm btn-secondary-custom text-white px-3 py-1 ms-lg-3" href="admin.html">
+              <i class="bi bi-shield-lock"></i> Admin Portal
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Content Form -->
+  <div class="container my-5 animated-fade-in" style="max-width: 800px;">
+    <div class="mb-4">
+      <a href="admin.html" class="btn btn-secondary-custom btn-sm"><i class="bi bi-arrow-left"></i> Back to Dashboard</a>
+    </div>
+    
+    <div class="card glass-card p-5" id="formCard">
+      <h2 class="fw-bold mb-1" id="formTitle">Add New Pet Listing</h2>
+      <p class="text-secondary mb-4">Provide details below to catalog a rescued animal for public adoption.</p>
+
+      <form id="addPetForm" class="needs-validation" novalidate>
+        <!-- Hidden elements for editing state -->
+        <input type="hidden" id="isEdit" value="false">
+        <input type="hidden" id="editPetId" value="">
+
+        <div class="row g-3">
+          <!-- Pet Name -->
+          <div class="col-md-6">
+            <label for="petName" class="form-label text-secondary small fw-bold">Pet Name *</label>
+            <input type="text" id="petName" class="form-control glass-input" placeholder="e.g. Buddy" required>
+            <div class="invalid-feedback">Please enter the pet name.</div>
+          </div>
+
+          <!-- Species -->
+          <div class="col-md-6">
+            <label for="petSpecies" class="form-label text-secondary small fw-bold">Species *</label>
+            <select id="petSpecies" class="form-select glass-input" required>
+              <option value="" selected disabled>Choose Species...</option>
+              <option value="Dog">Dog</option>
+              <option value="Cat">Cat</option>
+              <option value="Rabbit">Rabbit</option>
+              <option value="Other">Other</option>
+            </select>
+            <div class="invalid-feedback">Please select a species.</div>
+          </div>
+
+          <!-- Breed -->
+          <div class="col-md-6">
+            <label for="petBreed" class="form-label text-secondary small fw-bold">Breed *</label>
+            <input type="text" id="petBreed" class="form-control glass-input" placeholder="e.g. Golden Retriever" required>
+            <div class="invalid-feedback">Please enter the breed.</div>
+          </div>
+
+          <!-- Age -->
+          <div class="col-md-3">
+            <label for="petAge" class="form-label text-secondary small fw-bold">Age (in years) *</label>
+            <input type="number" id="petAge" class="form-control glass-input" min="0" max="30" placeholder="e.g. 2" required>
+            <div class="invalid-feedback">Please enter a valid age.</div>
+          </div>
+
+          <!-- Gender -->
+          <div class="col-md-3">
+            <label for="petGender" class="form-label text-secondary small fw-bold">Gender *</label>
+            <select id="petGender" class="form-select glass-input" required>
+              <option value="" selected disabled>Select...</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+            <div class="invalid-feedback">Please select the gender.</div>
+          </div>
+
+          <!-- Vaccination Status -->
+          <div class="col-md-6">
+            <label for="petVaccination" class="form-label text-secondary small fw-bold">Vaccination Status *</label>
+            <select id="petVaccination" class="form-select glass-input" required>
+              <option value="Not Vaccinated">Not Vaccinated</option>
+              <option value="Partially Vaccinated">Partially Vaccinated</option>
+              <option value="Fully Vaccinated" selected>Fully Vaccinated</option>
+            </select>
+          </div>
+
+          <!-- Shelter Dropdown -->
+          <div class="col-md-6">
+            <label for="petShelter" class="form-label text-secondary small fw-bold">Assigned Shelter *</label>
+            <select id="petShelter" class="form-select glass-input" required>
+              <!-- Loaded dynamically via js -->
+              <option value="" selected disabled>Loading Shelters...</option>
+            </select>
+            <div class="invalid-feedback">Please assign this pet to a shelter.</div>
+          </div>
+
+          <!-- Image URL -->
+          <div class="col-12">
+            <label for="petImg" class="form-label text-secondary small fw-bold">Pet Image URL</label>
+            <input type="url" id="petImg" class="form-control glass-input" placeholder="https://example.com/image.jpg">
+            <div class="form-text text-muted">Provide a direct link to a photo of the pet, or leave blank for a placeholder.</div>
+          </div>
+
+          <!-- Status -->
+          <div class="col-md-6">
+            <label for="petStatus" class="form-label text-secondary small fw-bold">Status *</label>
+            <select id="petStatus" class="form-select glass-input" required>
+              <option value="Available" selected>Available</option>
+              <option value="Adopted">Adopted</option>
+            </select>
+          </div>
+
+          <!-- Description -->
+          <div class="col-12">
+            <label for="petDesc" class="form-label text-secondary small fw-bold">Pet Description / Notes *</label>
+            <textarea id="petDesc" class="form-control glass-input" rows="4" placeholder="Mention personality, behavior, background story..." required></textarea>
+            <div class="invalid-feedback">Please add a brief description.</div>
+          </div>
+
+          <!-- Buttons -->
+          <div class="col-12 mt-4 d-flex gap-3">
+            <button type="submit" id="formSubmitBtn" class="btn btn-primary-custom w-100 py-3">Add Pet to Listing</button>
+            <button type="button" id="cancelEditBtn" class="btn btn-secondary-custom w-50 py-3 d-none" onclick="resetAdminFormState()">Cancel Edit</button>
+          </div>
+
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container text-center">
+      <p class="mb-1">&copy; 2026 Pet Adoption Management System. All Rights Reserved.</p>
+      <p class="small text-secondary mb-0">DBMS Mini-Project | Node.js + Express + MySQL + Bootstrap 5</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Client-side script -->
+  <script src="js/app.js"></script>
+  <script>
+    // Since we are reusing app.js functions, we call the specific initializer for admin elements:
+    document.addEventListener('DOMContentLoaded', async () => {
+      await loadSheltersDropdown();
+      setupAddPetForm();
+    });
+  </script>
+</body>
+</html>
